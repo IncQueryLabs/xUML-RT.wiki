@@ -1,0 +1,1 @@
+[xUML-RT Model Executor Architecture Description](http://modelexecution.eltesoft.hu/doc/architecture.docx)
