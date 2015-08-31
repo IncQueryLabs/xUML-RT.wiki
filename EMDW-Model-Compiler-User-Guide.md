@@ -75,6 +75,7 @@ You can import the generated project into CDT with selecting `Import`, `Project 
 ## Troubleshooting
 
 * Currently, only classes within components are supported (you can use packages both outside and inside components for hierarchy).
+* If the `Generate CPP code for selected UML model` is missing from the local menu of the model then your project was probably not created with the Model executor wizard. You need to have the `com.incquerylabs.emdw.common.nature` added to your project to enable the Model Compiler.
 * In some cases, you may find that the xtUML model is not created or does not contain every information that you wanted to model in your UML model. This may be caused by not satisfying some of the assumed validation rules.
 * The UML-to-xtUML transformation starts immediately after opening the Papyrus editor and modifications are mapped as they are made. However, you have to *save* your UML model in order to trigger the saving of the `.xtuml` file as well.
 * In some cases, the C++ code generation may fail without writing anything on the disk or showing any errors. This may be caused by not satisfying some of the assumed validation rules.
