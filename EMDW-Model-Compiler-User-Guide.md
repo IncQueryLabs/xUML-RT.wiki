@@ -5,19 +5,18 @@
 
 ### Installing EMDW Model Compiler features from update site
 
-* EMDW-MC and Runtime composite update site
+* Composite update site
   * Update site: ```http://static.incquerylabs.com/projects/ericsson/milestones/latest/```
   * Select and install the **xUML-RT Model Compiler** category
   * CI update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
     * ***Warning:*** while we work hard to keep the CI build usable at all times, you may run into installation and usability issues!
 * Categories:
-  * **xUML-RT Model Compiler**: Installs the core EMDW-MC and EMDW Runtime features and all of their essential requirements.
+  * **xUML-RT Model Compiler**: Installs the core EMDW-MC features and all of their essential requirements.
     * Note that compiling and running the generated code is not considered a *feature* and therefore the Eclipse CDT is not installed if you select all features of this category.
   * **xUML-RT Model Compiler Developer Features**: Includes a full-featured version of the tools needed for developing the EMDW framework 
     * EMF-IncQuery SDK
     * VIATRA Tranformation API
     * Eclipse C/C++ Development Tools (CDT) (please note that if you would like to execute the generated C++ code segments within Eclipse you need this feature)
-    * CUTE C++ testing framework
 
 ![Update site selection](./images/mc/installFromUpdateSite.png)
 
@@ -26,7 +25,6 @@ Some security warnings may appear regarding unsigned content, this is normal for
 After the installation has completed and Eclipse has restarted, you should see the new features in the installation details window and in the `Installation history`.
 
 ![Installation History](./images/mc/installationHistory.png)
-
 
 ## Opening models with Papyrus
 
@@ -75,7 +73,7 @@ You can import the generated project into CDT with selecting `Import`, `Project 
 ## Troubleshooting
 
 * Currently, only classes within components are supported (you can use packages both outside and inside components for hierarchy).
-* If the `Generate CPP code for selected UML model` is missing from the local menu of the model then your project was probably not created with the Model executor wizard. You need to have the `com.incquerylabs.emdw.common.nature` added to your project to enable the Model Compiler.
+* If the `Generate CPP code for selected UML model` is missing from the local menu of the model then your project was probably not created with the Model executor wizard. You need to have the `com.incquerylabs.emdw.common.nature` added to your project to enable the Model Compiler. Note that you must close all Papyrus editors and UML models before changing the project natures.
 * In some cases, you may find that the xtUML model is not created or does not contain every information that you wanted to model in your UML model. This may be caused by not satisfying some of the assumed validation rules.
 * The UML-to-xtUML transformation starts immediately after opening the Papyrus editor and modifications are mapped as they are made. However, you have to *save* your UML model in order to trigger the saving of the `.xtuml` file as well.
 * In some cases, the C++ code generation may fail without writing anything on the disk or showing any errors. This may be caused by not satisfying some of the assumed validation rules.
